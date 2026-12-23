@@ -310,7 +310,7 @@
       86: ["Jaki snežni pljuskovi", "❄️"], 95: ["Grmljavina", "⛈️"],
       96: ["Grmljavina i grad", "⛈️"], 99: ["Jaka grmljavina i grad", "⛈️"]
     };
-    const location = { latitude: 44.8176, longitude: 20.4203 };
+    const coordinates = { latitude: 44.8176, longitude: 20.4203 };
     const get = (id) => document.getElementById(id);
     const descriptionFor = (code) => weatherCodes[code] || ["Promenljivo", "🌤️"];
     const temperatureFor = (value) => `${Math.round(value)}°`;
@@ -323,7 +323,7 @@
       get("updated").textContent = "Preuzimanje podataka…";
 
       const params = new URLSearchParams({
-        ...location,
+        ...coordinates,
         current: "temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,wind_speed_10m",
         hourly: "temperature_2m,weather_code",
         daily: "temperature_2m_max,temperature_2m_min",
